@@ -77,7 +77,7 @@ function personJsonLd(lang: "en" | "pt") {
     knowsAbout: ["React", "Next.js", "React Native", "Expo", "TypeScript", "Node.js", "NestJS", "GraphQL", "Micro-frontends"],
     knowsLanguage: ["pt-BR", "en"],
     sameAs: [
-      "https://www.linkedin.com/in/dionat%C3%A3-bergmann-a98387208/",
+      "https://www.linkedin.com/in/dionatabergmann/",
       "https://github.com/DionataBergmann",
       "https://www.instagram.com/dionatabergmann/",
     ],

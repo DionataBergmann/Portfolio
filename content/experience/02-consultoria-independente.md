@@ -8,7 +8,7 @@ role:
 start: 2025-07
 end: null
 logo: consulting
-link: https://www.linkedin.com/in/dionat%C3%A3-bergmann-a98387208/
+link: https://www.linkedin.com/in/dionatabergmann/
 techs:
   - react_native
   - ios
