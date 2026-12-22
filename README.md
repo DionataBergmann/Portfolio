@@ -1,42 +1,37 @@
 # Portfolio
-My Portfolio is a modern and interactive application designed to showcase my skills, experiences, and projects as a developer. Built with Next.js and React, the platform reflects responsive design principles and smooth navigation, ensuring an engaging experience for visitors.
+My Portfolio is a bilingual (EN/PT) site that showcases my experience, education, and projects as a Frontend and Mobile Engineer.
 
 # Demo
 https://dionatabergmann.com
 
 [YouTube Video](https://www.youtube.com/watch?v=TEU5gEqXnQg&t)
 
+## Stack
+Next.js 16 (App Router), React 19, TypeScript, and Tailwind CSS 4. There is no database: all content lives in files in this repository and the site is updated by commit.
+
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
+cp .env.example .env.local   # EmailJS and Google Analytics (optional)
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Editing content
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+| What | File |
+| --- | --- |
+| Experience | `content/experience/*.md` |
+| Education | `content/education/*.md` |
+| Projects | `content/projects/*.md` |
+| UI texts (hero, about, contact) | `messages/en.json` and `messages/pt.json` |
+| Downloadable CVs | `public/cv/` |
 
-## Learn More
+- Every `.md` file keeps its fields in the frontmatter. Texts with both languages use `pt:` and `en:`.
+- Items are ordered by the number in the file name (`01-`, `02-`...).
+- Dates use `YYYY-MM`; `end: null` shows as "Present" / "atual".
+- Links inside a bullet use Markdown: `[Label](https://...)`.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+To edit on GitHub, open the file, click the pencil, change it, and commit. Vercel deploys automatically.
