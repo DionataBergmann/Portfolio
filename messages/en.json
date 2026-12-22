@@ -1,0 +1,77 @@
+{
+  "navigation": {
+    "home": "Home",
+    "experience": "Experience",
+    "education": "Education",
+    "projects": "Projects",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "greeting": "Hello, I am Dionatã Bergmann!",
+  "meta": {
+    "title": "Dionatã Bergmann — Frontend and Mobile Engineer",
+    "description": "Frontend and Mobile Engineer with React, Next.js, React Native, and TypeScript. Enterprise ERP, micro-frontends, apps on the App Store and Google Play, and an MBA in Frontend Engineering from FIAP."
+  },
+  "description": "Frontend and Mobile Engineer with 5+ years of experience building products with React, Next.js, React Native, and TypeScript. I work on high-traffic enterprise ERP software, micro-frontend migrations, and international apps published on the App Store and Google Play, with REST and GraphQL integrations. MBA in Frontend Engineering (FIAP). I also support backend work with Node.js and NestJS.",
+  "language": {
+    "label": "Language",
+    "switch": "Switch to Portuguese"
+  },
+  "experience": {
+    "title": "Professional Experience"
+  },
+  "education": {
+    "title": "Academic Background"
+  },
+  "projects": {
+    "title": "My Projects",
+    "details": "Details",
+    "showMore": "Show more",
+    "showLess": "Show less",
+    "visitSite": "Visit site",
+    "demo": "Demo",
+    "close": "Close",
+    "previous": "Previous project",
+    "next": "Next project",
+    "alsoIn": "Also part of this project",
+    "playDemo": "Play demo",
+    "stack": "Built with"
+  },
+  "aboutMe": {
+    "title": "About Me",
+    "imageAlt": "Dionatã Bergmann",
+    "description": "My first contact with programming was in 2015, when I created a Minecraft server that quickly became popular, reaching 90 simultaneous players. However, the technology field was not as widespread, especially for a young person from a small town. After finishing high school in 2017, I went through several courses searching for something that truly connected with me, and in 2019 I found my place in technology. I started in Computer Engineering at UFPel, then moved to Systems Analysis and Development at Senac, where I graduated, and later did an MBA in Frontend Engineering at FIAP. In 2026, I spent six months in Calgary, Canada, improving my English."
+  },
+  "contact": {
+    "title": "Get in Touch",
+    "nameLabel": "Name",
+    "namePlaceholder": "Your Name",
+    "emailLabel": "Email",
+    "emailPlaceholder": "your.email@example.com",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Your Message",
+    "submitButton": "Send",
+    "submitting": "Sending...",
+    "toastError": "Please fill out all fields.",
+    "toastSuccess": "Message sent. Thank you for reaching out!",
+    "toastSendError": "Error sending the message.",
+    "toastSendErrorFallback": "Could not send your message. Please try again shortly.",
+    "toastConfigError": "Email configuration is missing. Check your EmailJS environment variables."
+  },
+  "footer": {
+    "copyright": "© {{year}} Dionatã Bergmann. All rights reserved."
+  },
+  "cookie": {
+    "alt": "Cookies",
+    "message": "This site uses cookies. By continuing, we assume you agree to the use of cookies as detailed in our",
+    "privacyPolicy": "Privacy Policy",
+    "accept": "Accept"
+  },
+  "hero": {
+    "downloadCv": "Download CV"
+  },
+  "menu": {
+    "open": "Open menu",
+    "close": "Close menu"
+  }
+}

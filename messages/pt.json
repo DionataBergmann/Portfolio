@@ -1,0 +1,77 @@
+{
+  "navigation": {
+    "home": "Início",
+    "experience": "Experiências",
+    "education": "Educação",
+    "projects": "Projetos",
+    "about": "Sobre",
+    "contact": "Contato"
+  },
+  "greeting": "Olá, eu sou o Dionatã Bergmann!",
+  "meta": {
+    "title": "Dionatã Bergmann — Desenvolvedor Front-end e Mobile Pleno",
+    "description": "Desenvolvedor Front-end e Mobile Pleno com React, Next.js, React Native e TypeScript. ERP corporativo, microfrontends, apps publicados na App Store e no Google Play e MBA em Engenharia Frontend pela FIAP."
+  },
+  "description": "Desenvolvedor Front-end e Mobile Pleno com mais de 5 anos de experiência em produtos com React, Next.js, React Native e TypeScript. Atuo em ERP corporativo de alto tráfego, migração para microfrontends e apps internacionais publicados na App Store e no Google Play, com integrações REST e GraphQL. MBA em Engenharia Frontend pela FIAP. Também apoio o backend com Node.js e NestJS.",
+  "language": {
+    "label": "Idioma",
+    "switch": "Mudar para inglês"
+  },
+  "experience": {
+    "title": "Experiência Profissional"
+  },
+  "education": {
+    "title": "Formação Acadêmica"
+  },
+  "projects": {
+    "title": "Meus Projetos",
+    "details": "Detalhes",
+    "showMore": "Mostrar mais",
+    "showLess": "Mostrar menos",
+    "visitSite": "Ver site",
+    "demo": "Demo",
+    "close": "Fechar",
+    "previous": "Projeto anterior",
+    "next": "Próximo projeto",
+    "alsoIn": "Também faz parte deste projeto",
+    "playDemo": "Ver demo",
+    "stack": "Feito com"
+  },
+  "aboutMe": {
+    "title": "Sobre mim",
+    "imageAlt": "Dionatã Bergmann",
+    "description": "Meu primeiro contato com a programação foi em 2015, quando criei um servidor de Minecraft que rapidamente se popularizou, chegando a 90 players simultâneos. Mas a área de tecnologia não era tão difundida, ainda mais para um jovem do interior. Após concluir o ensino médio em 2017, passei por diversos cursos em busca de algo que realmente me conectasse, e em 2019 me encontrei na tecnologia. Comecei em Engenharia de Computação na UFPel, depois fui para Análise e Desenvolvimento de Sistemas no Senac, onde me formei, e mais tarde fiz um MBA em Engenharia Frontend na FIAP. Em 2026, passei seis meses em Calgary, no Canadá, melhorando o inglês."
+  },
+  "contact": {
+    "title": "Entre em Contato",
+    "nameLabel": "Nome",
+    "namePlaceholder": "Seu Nome",
+    "emailLabel": "Email",
+    "emailPlaceholder": "seu.email@exemplo.com",
+    "messageLabel": "Mensagem",
+    "messagePlaceholder": "Sua Mensagem",
+    "submitButton": "Enviar",
+    "submitting": "Enviando...",
+    "toastError": "Por favor, preencha todos os campos.",
+    "toastSuccess": "Mensagem enviada. Obrigado por entrar em contato!",
+    "toastSendError": "Erro ao enviar a mensagem.",
+    "toastSendErrorFallback": "Não foi possível enviar. Tente novamente em instantes.",
+    "toastConfigError": "Configuração de e-mail ausente. Verifique as variáveis do EmailJS."
+  },
+  "footer": {
+    "copyright": "© {{year}} Dionatã Bergmann. Todos os direitos reservados."
+  },
+  "cookie": {
+    "alt": "Cookies",
+    "message": "Este site utiliza cookies. Ao continuar, assumimos que você concorda com o uso de cookies conforme detalhado em nossa",
+    "privacyPolicy": "Política de Privacidade",
+    "accept": "Entendi"
+  },
+  "hero": {
+    "downloadCv": "Baixar currículo"
+  },
+  "menu": {
+    "open": "Abrir menu",
+    "close": "Fechar menu"
+  }
+}
