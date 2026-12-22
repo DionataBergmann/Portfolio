@@ -58,25 +58,25 @@ export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between bg-tertiary-900 p-1 shadow-md md:justify-around">
       <div className="flex min-w-0 items-center">
-        <div
-          role="group"
-          aria-label={t("language.label")}
-          className="ml-2 mr-3 flex shrink-0 overflow-hidden rounded-md border border-white/70"
+        <button
+          type="button"
+          onClick={() => setLang(lang === "pt" ? "en" : "pt")}
+          aria-label={t("language.switch")}
+          title={t("language.switch")}
+          className="group ml-2 mr-3 flex shrink-0 overflow-hidden rounded-md border border-white/70"
         >
           {LANGUAGES.map(({ code, label }) => (
-            <button
+            <span
               key={code}
-              type="button"
-              aria-pressed={lang === code}
-              onClick={() => setLang(code)}
-              className={`px-2 py-1.5 text-[13px] font-bold leading-none tracking-wide ${
-                lang === code ? "bg-white text-tertiary-900" : "text-white hover:bg-white/30"
+              aria-hidden
+              className={`px-2 py-1.5 text-[13px] font-bold leading-none tracking-wide transition-colors ${
+                lang === code ? "bg-white text-tertiary-900" : "text-white group-hover:bg-white/30"
               }`}
             >
               {label}
-            </button>
+            </span>
           ))}
-        </div>
+        </button>
         <span className="truncate text-base font-bold">Dionatã Bergmann</span>
       </div>
 
