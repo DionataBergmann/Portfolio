@@ -1,12 +1,13 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext } from "react";
+import { useRouter } from "next/navigation";
 import en from "@/messages/en.json";
 import pt from "@/messages/pt.json";
 import type { Lang } from "@/lib/content";
+import { LOCALE_COOKIE } from "@/lib/locales";
 
 const MESSAGES = { en, pt } as const;
-const STORAGE_KEY = "portfolio-language";
 
 type LanguageContextValue = {
   lang: Lang;
@@ -24,41 +25,18 @@ function lookup(lang: Lang, key: string): string {
   return typeof value === "string" ? value : key;
 }
 
-function preferredLanguage(): Lang {
-  try {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === "pt" || stored === "en") return stored;
-    // Old site stored "pt-BR".
-    if (stored === "pt-BR") return "pt";
-  } catch {
-    // Storage can be blocked in private browsing.
-  }
-  const browser = window.navigator.languages?.[0] || window.navigator.language || "en";
-  return browser.toLowerCase().startsWith("pt") ? "pt" : "en";
-}
+export function LanguageProvider({ lang, children }: { lang: Lang; children: React.ReactNode }) {
+  const router = useRouter();
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("en");
-
-  useEffect(() => {
-    const preferred = preferredLanguage();
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- language is only known in the browser
-    if (preferred !== "en") setLangState(preferred);
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
-    document.title = lookup(lang, "meta.title");
-  }, [lang]);
-
-  const setLang = useCallback((next: Lang) => {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      // Still switch the visible language.
-    }
-    setLangState(next);
-  }, []);
+  const setLang = useCallback(
+    (next: Lang) => {
+      if (next === lang) return;
+      // Remember the choice so "/" opens in this language next time.
+      document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
+      router.push(`/${next}${window.location.hash}`, { scroll: false });
+    },
+    [lang, router],
+  );
 
   const t = useCallback(
     (key: string, vars?: Record<string, string | number>) =>
