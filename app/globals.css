@@ -1,0 +1,32 @@
+@import "tailwindcss";
+@import "@fontsource/roboto/400.css";
+@import "@fontsource/roboto/700.css";
+
+@theme {
+  --font-sans: "Roboto", ui-sans-serif, system-ui, sans-serif;
+
+  --color-tertiary-100: #acb3b1;
+  --color-tertiary-200: #73a8ba;
+  --color-tertiary-300: #59808e;
+  --color-tertiary-500: #456a79;
+  --color-tertiary-700: #041f2d;
+  --color-tertiary-800: #071d2d;
+  --color-tertiary-900: #05131e;
+
+  --color-primary-300: #7ac1e4;
+  --color-primary-500: #0088cc;
+  --color-primary-800: #000040;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-tertiary-800);
+  color: white;
+}
+
+section[id] {
+  scroll-margin-top: 72px;
+}
