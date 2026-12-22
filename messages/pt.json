@@ -63,8 +63,7 @@
   },
   "cookie": {
     "alt": "Cookies",
-    "message": "Este site utiliza cookies. Ao continuar, assumimos que você concorda com o uso de cookies conforme detalhado em nossa",
-    "privacyPolicy": "Política de Privacidade",
+    "message": "Este site usa cookies do Google Analytics para entender quantas pessoas o visitam.",
     "accept": "Entendi"
   },
   "hero": {
