@@ -45,7 +45,7 @@ export function CookiePopup() {
       <div className="ml-3 flex items-center">
         <Image src="/cookie.png" alt={t("cookie.alt")} width={50} height={50} />
         <p className="text-sm text-tertiary-800">
-          {t("cookie.message")} <span className="text-tertiary-300">{t("cookie.privacyPolicy")}</span>.
+          {t("cookie.message")}
         </p>
       </div>
       <button

@@ -53,10 +53,36 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       locale: lang === "pt" ? "pt_BR" : "en_US",
       title: meta.title,
       description: meta.description,
-      images: ["/personalPicture2.png"],
+      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Dionatã Bergmann" }],
     },
-    twitter: { card: "summary_large_image", images: ["/personalPicture2.png"] },
+    twitter: { card: "summary_large_image", images: ["/og-image.png"] },
   };
+}
+
+function personJsonLd(lang: "en" | "pt") {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Dionatã Bergmann",
+    alternateName: ["Dionata Bergmann", "Dionatã Bergmann Podewils", "Dionata Bergmann Podewils"],
+    url: `https://dionatabergmann.com/${lang}`,
+    image: "https://dionatabergmann.com/personalPicture2.png",
+    jobTitle: lang === "pt" ? "Desenvolvedor Front-end e Mobile" : "Frontend and Mobile Engineer",
+    worksFor: { "@type": "Organization", name: "CIGAM – Software de Gestão" },
+    address: { "@type": "PostalAddress", addressLocality: "Pelotas", addressRegion: "RS", addressCountry: "BR" },
+    alumniOf: [
+      { "@type": "CollegeOrUniversity", name: "FIAP" },
+      { "@type": "CollegeOrUniversity", name: "Senac RS" },
+    ],
+    knowsAbout: ["React", "Next.js", "React Native", "Expo", "TypeScript", "Node.js", "NestJS", "GraphQL", "Micro-frontends"],
+    knowsLanguage: ["pt-BR", "en"],
+    sameAs: [
+      "https://www.linkedin.com/in/dionatabergmann/",
+      "https://github.com/DionataBergmann",
+      "https://www.instagram.com/dionatabergmann/",
+    ],
+  };
+  return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
 export const viewport: Viewport = {
@@ -70,6 +96,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   return (
     <html lang={lang === "pt" ? "pt-BR" : "en"} className="antialiased">
       <body className="font-sans">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personJsonLd(lang) }} />
         <LanguageProvider lang={lang}>
           <Header />
           {children}
