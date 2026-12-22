@@ -3,6 +3,9 @@ title: Farm Assist API
 image: /insomnia.png
 github: https://github.com/DionataBergmann/AgroFiveStar-API
 video: https://www.youtube.com/watch?v=MHcePcAXmBU
+related:
+- farm-assist-app
+- farm-assist-web
 stack:
 - NestJS
 - GraphQL

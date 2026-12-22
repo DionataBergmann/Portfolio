@@ -3,6 +3,9 @@ title: Farm Assist App
 image: https://img.youtube.com/vi/bKxBzCzjNBg/maxresdefault.jpg
 github: https://github.com/DionataBergmann/AgroFiveStar-APP
 video: https://youtu.be/bKxBzCzjNBg
+related:
+- farm-assist-web
+- farm-assist-api
 stack:
 - React Native
 - TypeScript

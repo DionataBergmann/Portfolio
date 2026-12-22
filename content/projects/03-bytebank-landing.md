@@ -4,6 +4,9 @@ title:
   en: Bytebank – Landing page
 image: https://img.youtube.com/vi/SjfjRfZSjK0/maxresdefault.jpg
 github: https://github.com/DionataBergmann/Bytebank
+related:
+- bytebank-web
+- bytebank-app
 stack:
 - React
 - Next.js

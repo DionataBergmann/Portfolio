@@ -3,6 +3,9 @@ title: Farm Assist Web
 image: https://img.youtube.com/vi/TQsoWcfyJ8o/maxresdefault.jpg
 github: https://github.com/DionataBergmann/AgroFiveStar-WEB
 video: https://youtu.be/TQsoWcfyJ8o
+related:
+- farm-assist-app
+- farm-assist-api
 stack:
 - React
 - NestJS

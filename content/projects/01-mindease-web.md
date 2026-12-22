@@ -6,6 +6,8 @@ image: /mindeaseWeb.png
 github: https://github.com/DionataBergmann/MindEase-WEB
 live: https://mindease-self.vercel.app/
 video: https://youtu.be/xqWohg7ZOGs
+related:
+- mindease-app
 stack:
 - Next.js
 - TypeScript

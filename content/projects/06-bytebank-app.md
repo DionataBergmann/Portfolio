@@ -5,6 +5,9 @@ title:
 image: /BytebankApp.png
 github: https://github.com/DionataBergmann/Bytebank-APP
 video: https://www.youtube.com/watch?v=jHwChK6VQSo
+related:
+- bytebank-landing
+- bytebank-web
 stack:
 - React Native
 - TypeScript

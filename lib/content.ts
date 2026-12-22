@@ -25,6 +25,7 @@ export type Project = {
   github: string;
   live?: string;
   video?: string;
+  related?: string[];
   stack: string[];
   description: Localized;
 };

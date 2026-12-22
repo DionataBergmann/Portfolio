@@ -3,6 +3,8 @@ title:
   pt: MindEase – App
   en: MindEase – App
 github: https://github.com/DionataBergmann/MindEase-APP
+related:
+- mindease-web
 stack:
 - React Native
 - Expo

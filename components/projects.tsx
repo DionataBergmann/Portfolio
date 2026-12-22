@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { FaGithub } from "react-icons/fa";
+import { FaGithub, FaPlay } from "react-icons/fa";
+import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { HiOutlineGlobeAlt } from "react-icons/hi";
 import { MdSlowMotionVideo } from "react-icons/md";
 import { RxCross2, RxExternalLink } from "react-icons/rx";
@@ -18,65 +19,166 @@ function youtubeId(url?: string) {
 
 const button =
   "inline-flex items-center gap-1.5 rounded-md bg-gray-100 px-3 py-1.5 text-sm font-bold text-gray-800 transition hover:bg-gray-300";
-const iconLink = "rounded p-1.5 transition hover:text-primary-300";
 
-function ProjectModal({ project, onClose }: { project: Project; onClose: () => void }) {
-  const { lang, t } = useLanguage();
-  const title = pick(project.title, lang);
+function DemoPlayer({ project, title }: { project: Project; title: string }) {
+  const { t } = useLanguage();
+  const [playing, setPlaying] = useState(false);
   const videoId = youtubeId(project.video);
 
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && onClose();
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [onClose]);
+  if (videoId && playing) {
+    return (
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`}
+        title={`${title} demo`}
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowFullScreen
+        className="aspect-video w-full rounded-md"
+      />
+    );
+  }
+
+  const thumb = project.image ?? (videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : undefined);
+  const background = thumb ? `url('${thumb}'), ${FALLBACK_BG}` : FALLBACK_BG;
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-3" role="dialog" aria-modal="true" aria-label={title}>
+    <div
+      className="relative aspect-video w-full overflow-hidden rounded-md border border-tertiary-500 bg-cover bg-center"
+      style={{ backgroundImage: background }}
+    >
+      {videoId && (
+        <button
+          type="button"
+          onClick={() => setPlaying(true)}
+          className="group absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/35 transition hover:bg-black/20"
+        >
+          <span className="flex size-16 items-center justify-center rounded-full bg-white/90 text-tertiary-900 shadow-lg transition group-hover:scale-110">
+            <FaPlay size={22} className="ml-1" aria-hidden />
+          </span>
+          <span className="rounded bg-black/60 px-2 py-0.5 text-sm font-bold">{t("projects.playDemo")}</span>
+        </button>
+      )}
+    </div>
+  );
+}
+
+function ProjectModal({
+  project,
+  all,
+  onSelect,
+  onClose,
+}: {
+  project: Project;
+  all: Project[];
+  onSelect: (project: Project) => void;
+  onClose: () => void;
+}) {
+  const { lang, t } = useLanguage();
+  const title = pick(project.title, lang) ?? "";
+  const index = all.findIndex((item) => item.slug === project.slug);
+  const previous = all[(index - 1 + all.length) % all.length];
+  const next = all[(index + 1) % all.length];
+  const related = (project.related ?? [])
+    .map((slug) => all.find((item) => item.slug === slug))
+    .filter((item): item is Project => Boolean(item));
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+      if (event.key === "ArrowLeft") onSelect(previous);
+      if (event.key === "ArrowRight") onSelect(next);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [onClose, onSelect, previous, next]);
+
+  useEffect(() => {
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, []);
+
+  const arrow =
+    "flex size-10 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/25";
+
+  return (
+    <div className="fixed inset-0 z-[60] flex items-center justify-center md:p-6" role="dialog" aria-modal="true" aria-label={title}>
       <button
         type="button"
         aria-label={t("projects.close")}
-        className="absolute inset-0 bg-black/50 backdrop-blur-[5px]"
+        className="absolute inset-0 hidden bg-black/60 backdrop-blur-[5px] md:block"
         onClick={onClose}
       />
-      <div className="relative flex max-h-[92vh] w-full max-w-[1200px] flex-col items-center overflow-y-auto rounded-2xl bg-tertiary-800 p-2 pt-10 md:p-10">
-        <button
-          type="button"
-          aria-label={t("projects.close")}
-          onClick={onClose}
-          className="absolute right-3 top-3 rounded p-2 hover:bg-white/10"
-        >
-          <RxCross2 />
-        </button>
-        <div className="mb-4 flex flex-wrap items-center justify-center gap-2 md:-mt-3">
-          <h3 className="font-bold underline">{title}</h3>
-          {project.live && (
-            <a href={project.live} target="_blank" rel="noopener noreferrer" aria-label={t("projects.visitSite")} className={iconLink}>
-              <HiOutlineGlobeAlt size={20} />
-            </a>
-          )}
-          <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={iconLink}>
-            <FaGithub size={20} />
-          </a>
-        </div>
-        <p className="mb-5 w-full border-b border-white p-2 pb-4 text-justify indent-[30px]">
-          {pick(project.description, lang)}
-        </p>
-        {videoId && (
-          <div className="aspect-video w-full md:w-[90%]">
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`}
-              title={`${title} demo`}
-              allow="autoplay; encrypted-media; picture-in-picture"
-              allowFullScreen
-              className="size-full rounded-md"
-            />
+      <div className="relative flex h-full w-full max-w-[1100px] flex-col overflow-hidden bg-tertiary-800 md:h-auto md:max-h-[90vh] md:rounded-2xl md:border md:border-tertiary-500/60 md:shadow-2xl">
+        <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-tertiary-900 px-4 py-3 md:px-6">
+          <h3 className="truncate text-lg font-bold">{title}</h3>
+          <div className="flex shrink-0 items-center gap-2">
+            <button type="button" aria-label={t("projects.previous")} className={arrow} onClick={() => onSelect(previous)}>
+              <FiChevronLeft size={20} />
+            </button>
+            <button type="button" aria-label={t("projects.next")} className={arrow} onClick={() => onSelect(next)}>
+              <FiChevronRight size={20} />
+            </button>
+            <button type="button" aria-label={t("projects.close")} className={`${arrow} ml-2`} onClick={onClose}>
+              <RxCross2 size={18} />
+            </button>
           </div>
-        )}
+        </div>
+
+        <div className="grid gap-6 overflow-y-auto p-4 md:grid-cols-[3fr_2fr] md:p-6">
+          <DemoPlayer key={project.slug} project={project} title={title} />
+
+          <div className="flex flex-col gap-5">
+            <div className="flex flex-wrap gap-2">
+              {project.live && (
+                <a href={project.live} target="_blank" rel="noopener noreferrer" className={button}>
+                  <HiOutlineGlobeAlt aria-hidden />
+                  {t("projects.visitSite")}
+                  <RxExternalLink aria-hidden />
+                </a>
+              )}
+              <a href={project.github} target="_blank" rel="noopener noreferrer" className={button}>
+                <FaGithub aria-hidden />
+                GitHub
+                <RxExternalLink aria-hidden />
+              </a>
+            </div>
+
+            <p className="leading-relaxed text-[#cbd5e0]">{pick(project.description, lang)}</p>
+
+            {project.stack.length > 0 && (
+              <div>
+                <p className="mb-2 text-sm font-bold uppercase tracking-wide text-tertiary-200">{t("projects.stack")}</p>
+                <ul className="flex flex-wrap gap-2">
+                  {project.stack.map((tech) => (
+                    <li key={tech} className="rounded border border-tertiary-500 px-2 py-0.5 text-sm text-[#cbd5e0]">
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {related.length > 0 && (
+              <div>
+                <p className="mb-2 text-sm font-bold uppercase tracking-wide text-tertiary-200">{t("projects.alsoIn")}</p>
+                <div className="flex flex-wrap gap-2">
+                  {related.map((item) => (
+                    <button
+                      key={item.slug}
+                      type="button"
+                      onClick={() => onSelect(item)}
+                      className="inline-flex items-center gap-1 rounded-md border border-teal-300/70 px-3 py-1 text-sm font-bold text-teal-300 transition hover:bg-teal-300/10"
+                    >
+                      {pick(item.title, lang)}
+                      <FiChevronRight aria-hidden />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -139,7 +241,7 @@ export function Projects({ projects }: { projects: Project[] }) {
           {showAll ? t("projects.showLess") : t("projects.showMore")}
         </button>
       )}
-      {open && <ProjectModal project={open} onClose={close} />}
+      {open && <ProjectModal project={open} all={projects} onSelect={setOpen} onClose={close} />}
     </div>
   );
 }

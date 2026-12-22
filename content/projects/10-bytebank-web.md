@@ -5,6 +5,9 @@ title:
 image: https://img.youtube.com/vi/SjfjRfZSjK0/maxresdefault.jpg
 github: https://github.com/DionataBergmann/Bytebank-WEB
 video: https://www.youtube.com/watch?v=SjfjRfZSjK0
+related:
+- bytebank-landing
+- bytebank-app
 stack:
 - Next.js
 - React

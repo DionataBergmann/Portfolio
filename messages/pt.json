@@ -14,7 +14,8 @@
   },
   "description": "Desenvolvedor Front-end e Mobile Pleno com mais de 5 anos de experiência em produtos com React, Next.js, React Native e TypeScript. Atuo em ERP corporativo de alto tráfego, migração para microfrontends e apps internacionais publicados na App Store e no Google Play, com integrações REST e GraphQL. MBA em Engenharia Frontend pela FIAP. Também apoio o backend com Node.js e NestJS.",
   "language": {
-    "label": "Idioma"
+    "label": "Idioma",
+    "switch": "Mudar para inglês"
   },
   "experience": {
     "title": "Experiência Profissional"
@@ -29,7 +30,12 @@
     "showLess": "Mostrar menos",
     "visitSite": "Ver site",
     "demo": "Demo",
-    "close": "Fechar"
+    "close": "Fechar",
+    "previous": "Projeto anterior",
+    "next": "Próximo projeto",
+    "alsoIn": "Também faz parte deste projeto",
+    "playDemo": "Ver demo",
+    "stack": "Feito com"
   },
   "aboutMe": {
     "title": "Sobre mim",
