@@ -9,13 +9,13 @@
   },
   "greeting": "Olá, eu sou o Dionatã Bergmann!",
   "meta": {
-    "title": "Dionatã Bergmann — Desenvolvedor Front-end e Mobile Pleno",
-    "description": "Desenvolvedor Front-end e Mobile Pleno com React, Next.js, React Native e TypeScript. ERP corporativo, microfrontends, apps publicados na App Store e no Google Play e MBA em Engenharia Frontend pela FIAP."
+    "title": "Dionatã Bergmann — Desenvolvedor Front-end e Mobile",
+    "description": "Desenvolvedor Front-end e Mobile com React, Next.js, React Native e TypeScript. ERP corporativo, microfrontends, apps publicados na App Store e no Google Play e MBA em Engenharia Frontend pela FIAP."
   },
-  "description": "Desenvolvedor Front-end e Mobile Pleno com mais de 5 anos de experiência em produtos com React, Next.js, React Native e TypeScript. Atuo em ERP corporativo de alto tráfego, migração para microfrontends e apps internacionais publicados na App Store e no Google Play, com integrações REST e GraphQL. MBA em Engenharia Frontend pela FIAP. Também apoio o backend com Node.js e NestJS.",
+  "description": "Desenvolvedor Front-end e Mobile com mais de 5 anos de experiência em produtos com React, Next.js, React Native e TypeScript. Atuo em ERP corporativo de alto tráfego, migração para microfrontends e apps internacionais publicados na App Store e no Google Play, com integrações REST e GraphQL. MBA em Engenharia Frontend pela FIAP. Também apoio o backend com Node.js e NestJS.",
   "language": {
     "label": "Idioma",
-    "switch": "Mudar para inglês"
+    "switch": "View in English"
   },
   "experience": {
     "title": "Experiência Profissional"
