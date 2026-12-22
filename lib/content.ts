@@ -18,21 +18,15 @@ export type TimelineEntry = {
   bullets: Localized<string[]>;
 };
 
-export type ProjectPart = {
-  label: string;
-  detail?: Localized;
-  live?: string;
-  video?: string;
-  github: string;
-};
-
 export type Project = {
   slug: string;
   title: Localized;
-  image: string;
+  image?: string;
+  github: string;
+  live?: string;
+  video?: string;
   stack: string[];
   description: Localized;
-  parts: ProjectPart[];
 };
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
