@@ -29,8 +29,7 @@
     "showLess": "Show less",
     "visitSite": "Visit site",
     "demo": "Demo",
-    "close": "Close",
-    "code": "Code"
+    "close": "Close"
   },
   "aboutMe": {
     "title": "About Me",
@@ -63,15 +62,7 @@
     "accept": "Accept"
   },
   "hero": {
-    "openToRemote": "Open to remote roles",
     "downloadCv": "Download CV"
-  },
-  "stack": {
-    "title": "Tech Stack",
-    "frontend": "Frontend",
-    "mobile": "Mobile",
-    "backend": "Backend",
-    "tools": "Testing & tools"
   },
   "menu": {
     "open": "Open menu",

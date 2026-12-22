@@ -49,12 +49,8 @@ export function Hero() {
         </div>
       </div>
 
-      <span className="mt-10 inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-400/10 px-3 py-1 text-sm text-emerald-300">
-        <span className="size-2 rounded-full bg-emerald-400" aria-hidden />
-        {t("hero.openToRemote")}
-      </span>
 
-      <h1 className="mt-4 max-w-[90%] text-center text-2xl font-bold">{t("greeting")}</h1>
+      <h1 className="mt-10 max-w-[90%] text-center text-2xl font-bold">{t("greeting")}</h1>
       <p className="mt-2 w-[90%] text-justify text-lg leading-relaxed sm:text-center md:w-[80%]">
         {t("description")}
       </p>

@@ -29,8 +29,7 @@
     "showLess": "Mostrar menos",
     "visitSite": "Ver site",
     "demo": "Demo",
-    "close": "Fechar",
-    "code": "Código"
+    "close": "Fechar"
   },
   "aboutMe": {
     "title": "Sobre mim",
@@ -63,15 +62,7 @@
     "accept": "Entendi"
   },
   "hero": {
-    "openToRemote": "Aberto a vagas remotas",
     "downloadCv": "Baixar currículo"
-  },
-  "stack": {
-    "title": "Stack",
-    "frontend": "Frontend",
-    "mobile": "Mobile",
-    "backend": "Backend",
-    "tools": "Testes e ferramentas"
   },
   "menu": {
     "open": "Abrir menu",
