@@ -1,0 +1,80 @@
+{
+  "navigation": {
+    "home": "Início",
+    "experience": "Experiências",
+    "education": "Educação",
+    "projects": "Projetos",
+    "about": "Sobre",
+    "contact": "Contato"
+  },
+  "greeting": "Olá, eu sou o Dionatã Bergmann!",
+  "meta": {
+    "title": "Dionatã Bergmann — Desenvolvedor Front-end e Mobile Pleno",
+    "description": "Desenvolvedor Front-end e Mobile Pleno com React, Next.js, React Native e TypeScript. ERP corporativo, microfrontends, apps publicados na App Store e no Google Play e MBA em Engenharia Frontend pela FIAP."
+  },
+  "description": "Desenvolvedor Front-end e Mobile Pleno com mais de 5 anos de experiência em produtos com React, Next.js, React Native e TypeScript. Atuo em ERP corporativo de alto tráfego, migração para microfrontends e apps internacionais publicados na App Store e no Google Play, com integrações REST e GraphQL. MBA em Engenharia Frontend pela FIAP. Também apoio o backend com Node.js e NestJS.",
+  "language": {
+    "label": "Idioma"
+  },
+  "experience": {
+    "title": "Experiência Profissional"
+  },
+  "education": {
+    "title": "Formação Acadêmica"
+  },
+  "projects": {
+    "title": "Meus Projetos",
+    "details": "Detalhes",
+    "showMore": "Mostrar mais",
+    "showLess": "Mostrar menos",
+    "visitSite": "Ver site",
+    "demo": "Demo",
+    "close": "Fechar",
+    "code": "Código"
+  },
+  "aboutMe": {
+    "title": "Sobre mim",
+    "imageAlt": "Dionatã Bergmann",
+    "description": "Meu primeiro contato com programação foi em 2015, com um servidor de Minecraft que chegou a 90 jogadores simultâneos. Depois do ensino médio, busquei uma área que unisse criatividade e impacto, e em 2019 encontrei isso na tecnologia. Desde então, trabalhei em produtos reais: de uma consultoria com mais de 15 projetos e 3.000 usuários ativos diários a ERP corporativo e apps mobile internacionais, com mais de 10 aplicativos publicados nas lojas. Hoje equilibro entregas em produção com aprendizado contínuo (MBA em Engenharia Frontend pela FIAP), com foco em arquitetura front-end, performance, acessibilidade e experiência do usuário."
+  },
+  "contact": {
+    "title": "Entre em Contato",
+    "nameLabel": "Nome",
+    "namePlaceholder": "Seu Nome",
+    "emailLabel": "Email",
+    "emailPlaceholder": "seu.email@exemplo.com",
+    "messageLabel": "Mensagem",
+    "messagePlaceholder": "Sua Mensagem",
+    "submitButton": "Enviar",
+    "submitting": "Enviando...",
+    "toastError": "Por favor, preencha todos os campos.",
+    "toastSuccess": "Mensagem enviada. Obrigado por entrar em contato!",
+    "toastSendError": "Erro ao enviar a mensagem.",
+    "toastSendErrorFallback": "Não foi possível enviar. Tente novamente em instantes.",
+    "toastConfigError": "Configuração de e-mail ausente. Verifique as variáveis do EmailJS."
+  },
+  "footer": {
+    "copyright": "© {{year}} Dionatã Bergmann. Todos os direitos reservados."
+  },
+  "cookie": {
+    "alt": "Cookies",
+    "message": "Este site utiliza cookies. Ao continuar, assumimos que você concorda com o uso de cookies conforme detalhado em nossa",
+    "privacyPolicy": "Política de Privacidade",
+    "accept": "Entendi"
+  },
+  "hero": {
+    "openToRemote": "Aberto a vagas remotas",
+    "downloadCv": "Baixar currículo"
+  },
+  "stack": {
+    "title": "Stack",
+    "frontend": "Frontend",
+    "mobile": "Mobile",
+    "backend": "Backend",
+    "tools": "Testes e ferramentas"
+  },
+  "menu": {
+    "open": "Abrir menu",
+    "close": "Fechar menu"
+  }
+}
