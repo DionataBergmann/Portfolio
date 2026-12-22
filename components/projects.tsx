@@ -120,7 +120,6 @@ function ProjectModal({
 
 function ProjectCard({ project, onOpen }: { project: Project; onOpen: (video: string | null) => void }) {
   const { lang, t } = useLanguage();
-  const firstVideo = project.parts.find((part) => part.video)?.video ?? null;
   const background = project.image ? `url('${project.image}'), ${FALLBACK_BG}` : FALLBACK_BG;
 
   return (
@@ -140,7 +139,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: (video: st
         ))}
       </div>
 
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/75 px-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/85 px-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
         {project.parts.length > 1 ? (
           project.parts.map((part) => (
             <div key={part.label} className="flex flex-wrap items-center justify-center gap-2">
@@ -155,7 +154,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: (video: st
         )}
         <button
           type="button"
-          onClick={() => onOpen(firstVideo)}
+          onClick={() => onOpen(null)}
           className="text-sm font-bold text-tertiary-100 underline underline-offset-4 hover:text-white"
         >
           {t("projects.details")}
