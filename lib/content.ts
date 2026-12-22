@@ -22,7 +22,7 @@ export type Project = {
   slug: string;
   title: Localized;
   image?: string;
-  github: string;
+  github?: string;
   live?: string;
   video?: string;
   related?: string[];

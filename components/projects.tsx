@@ -24,6 +24,20 @@ function DemoPlayer({ project, title }: { project: Project; title: string }) {
   const { t } = useLanguage();
   const [playing, setPlaying] = useState(false);
   const videoId = youtubeId(project.video);
+  const localVideo = project.video && !videoId ? project.video : undefined;
+
+  if (localVideo && playing) {
+    return (
+      <video
+        src={localVideo}
+        poster={project.image}
+        controls
+        autoPlay
+        playsInline
+        className="aspect-video w-full rounded-md bg-black"
+      />
+    );
+  }
 
   if (videoId && playing) {
     return (
@@ -45,7 +59,7 @@ function DemoPlayer({ project, title }: { project: Project; title: string }) {
       className="relative aspect-video w-full overflow-hidden rounded-md border border-tertiary-500 bg-cover bg-center"
       style={{ backgroundImage: background }}
     >
-      {videoId && (
+      {(videoId || localVideo) && (
         <button
           type="button"
           onClick={() => setPlaying(true)}
@@ -137,11 +151,13 @@ function ProjectModal({
                   <RxExternalLink aria-hidden />
                 </a>
               )}
-              <a href={project.github} target="_blank" rel="noopener noreferrer" className={button}>
-                <FaGithub aria-hidden />
-                GitHub
-                <RxExternalLink aria-hidden />
-              </a>
+              {project.github && (
+                <a href={project.github} target="_blank" rel="noopener noreferrer" className={button}>
+                  <FaGithub aria-hidden />
+                  GitHub
+                  <RxExternalLink aria-hidden />
+                </a>
+              )}
             </div>
 
             <p className="leading-relaxed text-[#cbd5e0]">{pick(project.description, lang)}</p>
@@ -194,7 +210,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
       className="group relative h-[250px] overflow-hidden rounded-md border-2 border-tertiary-500 bg-cover bg-center shadow-lg transition-transform duration-300 hover:scale-105 focus-within:scale-105"
       style={{ backgroundImage: background }}
     >
-      <p className="p-4 font-bold">{pick(project.title, lang)}</p>
+      <p className="p-4 font-bold [text-shadow:0_1px_4px_rgba(0,0,0,0.75)]">{pick(project.title, lang)}</p>
       <div className="absolute inset-0 flex flex-wrap content-center items-center justify-center gap-2 bg-black/70 px-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
         {project.live && (
           <a href={project.live} target="_blank" rel="noopener noreferrer" className={button}>
@@ -207,11 +223,13 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
           {project.video ? <MdSlowMotionVideo aria-hidden /> : null}
           {project.video ? t("projects.demo") : t("projects.details")}
         </button>
-        <a href={project.github} target="_blank" rel="noopener noreferrer" className={button}>
-          <FaGithub aria-hidden />
-          GitHub
-          <RxExternalLink aria-hidden />
-        </a>
+        {project.github && (
+          <a href={project.github} target="_blank" rel="noopener noreferrer" className={button}>
+            <FaGithub aria-hidden />
+            GitHub
+            <RxExternalLink aria-hidden />
+          </a>
+        )}
       </div>
     </div>
   );
