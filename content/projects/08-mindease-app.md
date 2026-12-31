@@ -2,7 +2,9 @@
 title:
   pt: MindEase – App
   en: MindEase – App
+image: /projects/mindease-app.jpg
 github: https://github.com/DionataBergmann/MindEase-APP
+video: /projects/mindease-app-demo.mp4
 related:
 - mindease-web
 stack:
